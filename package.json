@@ -1,14 +1,15 @@
 {
   "name": "nim-proxy",
-  "version": "1.0.0",
-  "description": "Small OpenAI-compatible proxy for NVIDIA NIM with reasoning support. No dependencies.",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Small OpenAI-compatible proxy for NVIDIA NIM with per-model reasoning-effort levels. No dependencies.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "test": "node test/run-tests.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "license": "MIT"
 }
