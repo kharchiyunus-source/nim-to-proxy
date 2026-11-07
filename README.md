@@ -29,20 +29,28 @@ After changing any of these, reload the Janitor page. It caches the old settings
 
 ## Model names
 
-These were live on NVIDIA when this was written (seen in a startup log on 2026-11-07):
+Chat models with a free API endpoint on NVIDIA as of 2026-11-07:
 
-| Type this in the model field | Model |
-|---|---|
-| `deepseek-ai/deepseek-v4.1-flash` | DeepSeek V4.1 Flash |
-| `z-ai/glm-5.3-flash` | GLM 5.3 Flash |
-| `minimaxai/minimax-m3.1-flash` | MiniMax M3.1 Flash |
-| `nvidia/nemotron-3-ultra-550b-a55b` | Nemotron 3 Ultra |
-| `nvidia/nemotron-3.5-lightning-30b-a3b` | Nemotron 3.5 Lightning |
-| `mistralai/mistral-large-4-1t-a52b` | Mistral Large 4 |
-| `openai/gpt-oss-20b` | GPT-OSS 20B |
-| `google/gemma-4-31b-it` | Gemma 4 31B |
+| Type this in the model field | Model | Checked how |
+|---|---|---|
+| `deepseek-ai/deepseek-v4.1-flash` | DeepSeek V4.1 Flash | startup log |
+| `z-ai/glm-5.3-flash` | GLM 5.3 Flash | startup log |
+| `minimaxai/minimax-m3.1-flash` | MiniMax M3.1 Flash | startup log |
+| `nvidia/nemotron-3-ultra-550b-a55b` | Nemotron 3 Ultra | startup log |
+| `nvidia/nemotron-3.5-lightning-30b-a3b` | Nemotron 3.5 Lightning | startup log |
+| `mistralai/mistral-large-4-1t-a52b` | Mistral Large 4 | startup log |
+| `openai/gpt-oss-20b` | GPT-OSS 20B | startup log |
+| `google/gemma-4-31b-it` | Gemma 4 31B | startup log |
+| `nvidia/nemotron-3.5-super-vl-120b-a12b` | Nemotron 3.5 Super VL (124B, reasoning) | NVIDIA model page |
+| `stepfun-ai/step-5-preview` | Step 5 Preview (600B, 1M context, reasoning) | NVIDIA model page |
+| `meta/muse-glimmer-30b` | Muse Glimmer 30B (reasoning) | NVIDIA model page |
+| `nvidia/nemotron-3.5-bolt-e4b` | Nemotron 3.5 Bolt E4B (small and fast, reasoning) | NVIDIA model page |
 
-**Known gone:** `mistralai/mistral-nemotron` failed the same startup check (NVIDIA no longer lists it).
+"Startup log" means the name was confirmed against NVIDIA's live list. "NVIDIA model page" means the name comes from the model's page on build.nvidia.com, which shows API code using that exact name. Your own startup log will mark each one ✓ or ✗, so trust that over this table.
+
+**Known gone:** `mistralai/mistral-nemotron` failed the startup check (NVIDIA no longer lists it).
+
+**Listed but not usable yet:** `moonshotai/kimi-k3.1-pro` appears on NVIDIA's model list, but its page says API access isn't available yet (preview and playground only). Don't expect it to work until NVIDIA opens it up. A "Free Endpoint" label on NVIDIA's list doesn't guarantee API access, so check the model's page for an API code example.
 
 NVIDIA adds and removes models all the time, so treat the table as a snapshot and trust your own log:
 

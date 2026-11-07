@@ -8,7 +8,11 @@
     { "id": "nvidia/nemotron-3.5-lightning-30b-a3b", "name": "Nemotron 3.5 Lightning" },
     { "id": "mistralai/mistral-large-4-1t-a52b", "name": "Mistral Large 4" },
     { "id": "openai/gpt-oss-20b", "name": "GPT-OSS 20B" },
-    { "id": "google/gemma-4-31b-it", "name": "Gemma 4 31B" }
+    { "id": "google/gemma-4-31b-it", "name": "Gemma 4 31B" },
+    { "id": "nvidia/nemotron-3.5-super-vl-120b-a12b", "name": "Nemotron 3.5 Super VL" },
+    { "id": "stepfun-ai/step-5-preview", "name": "Step 5 Preview" },
+    { "id": "meta/muse-glimmer-30b", "name": "Muse Glimmer 30B" },
+    { "id": "nvidia/nemotron-3.5-bolt-e4b", "name": "Nemotron 3.5 Bolt E4B" }
   ],
   "aliases": {}
 }
