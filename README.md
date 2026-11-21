@@ -47,6 +47,7 @@ Chat models with a free API endpoint on NVIDIA as of 2026-11-07:
 | `google/gemma-4-31b-it` | Gemma 4 31B | startup log |
 | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Nemotron 3.5 Super VL (124B, reasoning) | NVIDIA model page |
 | `stepfun-ai/step-5-preview` | Step 5 Preview (600B, 1M context, reasoning) | NVIDIA model page |
+| `moonshotai/kimi-k3.1-pro` | Kimi K3.1 Pro (2.8T, 1M context, reasoning) | NVIDIA model page |
 | `meta/muse-glimmer-30b` | Muse Glimmer 30B (reasoning) | NVIDIA model page |
 | `nvidia/nemotron-3.5-bolt-e4b` | Nemotron 3.5 Bolt E4B (small and fast, reasoning) | NVIDIA model page |
 
@@ -54,7 +55,7 @@ Chat models with a free API endpoint on NVIDIA as of 2026-11-07:
 
 **Known gone:** `mistralai/mistral-nemotron` failed the startup check (NVIDIA no longer lists it).
 
-**Listed but not usable yet:** `moonshotai/kimi-k3.1-pro` appears on NVIDIA's model list, but its page says API access isn't available yet (preview and playground only). Don't expect it to work until NVIDIA opens it up. A "Free Endpoint" label on NVIDIA's list doesn't guarantee API access, so check the model's page for an API code example.
+**Newly usable:** `moonshotai/kimi-k3.1-pro` was preview-only for a while. As of 2026-11-21 its NVIDIA page has a free API endpoint with a code example, so it's in `models.json` now. Kimi always thinks, and its default effort is `max`, which can mean a minute or more of thinking before the first word, so type `:low` or `:high` on it. A "Free Endpoint" label on NVIDIA's list doesn't guarantee API access, so check a model's page for an API code example.
 
 NVIDIA adds and removes models all the time, so treat the table as a snapshot and trust your own log:
 
@@ -130,6 +131,8 @@ Models don't agree on how to ask for this, so each one in `models.json` has an `
 
 "+ note" means the model's own setting rounds **down** to the nearest level it has, and the prompt note says what you actually asked for. `GLM` never gets `medium` sent, because its template treats any unknown value as `max`. Every level also raises a too-low `max_tokens` to that level's floor (4096 / 6144 / 8192 / 16384 / 32768), so thinking can't eat the whole reply.
 
+`effort3` (Kimi) is like `glm` but sends a top-level `reasoning_effort`: `low` is `low`, `medium` is `low` + note, `high` is `high`, `extra` is `high` + note, `max` is `max`, and `:off` becomes `low`.
+
 You can see the exact table for your own setup at `GET /v1/effort` (send your key like for `/v1/models`).
 
 ### Which model uses which style
@@ -144,6 +147,7 @@ I looked these up in vendor docs and model pages, but I could not test against N
 | `mistralai/mistral-large-4-1t-a52b` | `effort` | Good. Docs list low / medium / high, and reject `none`. |
 | `openai/gpt-oss-20b` | `effort` | Good. low / medium / high. |
 | `stepfun-ai/step-5-preview` | `effort` | Fair. The model page lists low / medium / high. |
+| `moonshotai/kimi-k3.1-pro` | `effort3` | Good. NVIDIA's page example sends a top-level `reasoning_effort`, and Moonshot's docs list low / high / max (default max), always thinking. Some third-party pages mention a `medium`, so if `:medium` matters to you, compare `reasoning=` chars in the log. |
 | `meta/muse-glimmer-30b` | `strength` | Good. `reasoning_strength` low / medium / high / xhigh, can't be turned off. |
 | `google/gemma-4-31b-it` | `none` | Good. NVIDIA's docs only offer thinking on or off, so levels use `:off` plus the prompt note. |
 | `nvidia/nemotron-3.5-lightning-30b-a3b`, `...-super-vl-120b-a12b`, `...-bolt-e4b` | `budget` | Fair. A thinking-token budget; NVIDIA documents `thinking_token_budget` for Lightning, and older Nemotron 3 models used `reasoning_budget`, so the proxy sends the budget under both names. Super VL and Bolt are assumed to behave the same. |
@@ -155,7 +159,7 @@ I looked these up in vendor docs and model pages, but I could not test against N
 
 | Field | What it does |
 |---|---|
-| `effort_style` | `deepseek`, `effort`, `effort5`, `glm`, `strength`, `budget` or `none`. |
+| `effort_style` | `deepseek`, `effort`, `effort5`, `effort3`, `glm`, `strength`, `budget` or `none`. |
 | `default_effort` | Level used when you type no `:level` (`off`, `low`, `medium`, `high`, `extra`, `max`). |
 | `can_off` | `true` / `false`: override whether `:off` really switches thinking off. If `:off` doesn't save tokens on some model, set `false`. |
 | `effort_hint` | `true`: always add the prompt note. `false`: never. Leave out for automatic. |

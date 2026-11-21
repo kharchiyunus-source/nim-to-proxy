@@ -90,6 +90,8 @@ const STYLES = {
   effort: { canOff: false, sets: [{ where: 'top', key: 'reasoning_effort' }], map: { low: 'low', medium: 'medium', high: 'high' } },
   // Five-level version (MiniMax M3.x): low/medium/high/xhigh/max. Can't be switched off.
   effort5: { canOff: false, sets: [{ where: 'top', key: 'reasoning_effort' }], map: { low: 'low', medium: 'medium', high: 'high', extra: 'xhigh', max: 'max' } },
+  // Kimi K3.x: top-level reasoning_effort with only low / high / max (default max). Always thinks, can't be switched off.
+  effort3: { canOff: false, sets: [{ where: 'top', key: 'reasoning_effort' }], map: { low: 'low', high: 'high', max: 'max' } },
   // GLM 5.x: chat_template_kwargs.reasoning_effort. Only low, high and max exist; anything else silently means max,
   // so "medium" is deliberately NOT sent (it would become max). Can't be switched off.
   glm: { canOff: false, sets: [{ where: 'kwargs', key: 'reasoning_effort' }], map: { low: 'low', high: 'high', max: 'max' } },

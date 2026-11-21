@@ -1,5 +1,5 @@
 {
-  "_readme": "recommended = model names the proxy checks against NVIDIA's live list at startup and prints in the log. Per model: effort_style = how that model understands 'how hard to think' (deepseek, effort, effort5, glm, strength, budget, or none). Optional per model: default_effort (off/low/medium/high/extra/max, used when you don't type a :level), can_off (true/false, overrides whether the model can be switched off), effort_hint (true = always add the 'think this much' prompt note, false = never; leave out for automatic). levels = max_tokens floor and thinking budget per effort level (edit freely). hints = the prompt note sent per level to models without a real setting (edit freely). aliases = short names you can type in your client instead of the real name; an alias can carry a level, e.g. \"fast\": \"deepseek-ai/deepseek-v4.1-flash:low\" (left empty on purpose).",
+  "_readme": "recommended = model names the proxy checks against NVIDIA's live list at startup and prints in the log. Per model: effort_style = how that model understands 'how hard to think' (deepseek, effort, effort5, effort3, glm, strength, budget, or none). Optional per model: default_effort (off/low/medium/high/extra/max, used when you don't type a :level), can_off (true/false, overrides whether the model can be switched off), effort_hint (true = always add the 'think this much' prompt note, false = never; leave out for automatic). levels = max_tokens floor and thinking budget per effort level (edit freely). hints = the prompt note sent per level to models without a real setting (edit freely). aliases = short names you can type in your client instead of the real name; an alias can carry a level, e.g. \"fast\": \"deepseek-ai/deepseek-v4.1-flash:low\" (left empty on purpose).",
   "recommended": [
     { "id": "deepseek-ai/deepseek-v4.1-flash", "name": "DeepSeek V4.1 Flash", "effort_style": "deepseek" },
     { "id": "z-ai/glm-5.3-flash", "name": "GLM 5.3 Flash", "effort_style": "glm" },
@@ -11,6 +11,7 @@
     { "id": "google/gemma-4-31b-it", "name": "Gemma 4 31B", "effort_style": "none" },
     { "id": "nvidia/nemotron-3.5-super-vl-120b-a12b", "name": "Nemotron 3.5 Super VL", "effort_style": "budget" },
     { "id": "stepfun-ai/step-5-preview", "name": "Step 5 Preview", "effort_style": "effort" },
+    { "id": "moonshotai/kimi-k3.1-pro", "name": "Kimi K3.1 Pro", "effort_style": "effort3" },
     { "id": "meta/muse-glimmer-30b", "name": "Muse Glimmer 30B", "effort_style": "strength" },
     { "id": "nvidia/nemotron-3.5-bolt-e4b", "name": "Nemotron 3.5 Bolt E4B", "effort_style": "budget" }
   ],
