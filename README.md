@@ -3,7 +3,7 @@
 A small proxy that lets OpenAI-style clients (Janitor AI, SillyTavern, Lorebary) talk to NVIDIA NIM.
 
 - **No dependencies.** One `server.js`, Node 20+.
-- **You type the real model name** (like `deepseek-ai/deepseek-v4.1-flash`). No secret aliases, so a name always means what it says.
+- **You type the real model name** (like `minimaxai/minimax-m3.1-flash`). No secret aliases, so a name always means what it says.
 - **The log tells you which names are live.** At startup it asks NVIDIA for its model list and prints a ✓ or ✗ for each recommended model. Every request line shows the exact model used.
 - **Reasoning works.** Thinking is requested from the model, and the reasoning is shown in `<think>` tags (or hidden, or passed through, your choice).
 - **No silent model swapping.** If a model fails you get an error saying which one. Fallbacks are off unless you turn them on.
@@ -27,33 +27,40 @@ A small proxy that lets OpenAI-style clients (Janitor AI, SillyTavern, Lorebary)
 |---|---|
 | Proxy URL | `https://YOUR-DOMAIN/v1/chat/completions` |
 | API key | your `CLIENT_AUTH_KEY` (**not** your NVIDIA key) |
-| Model | a real name from the list below, e.g. `deepseek-ai/deepseek-v4.1-flash`. Add `:low`, `:medium`, `:high`, `:extra`, `:max` or `:off` on the end to set reasoning effort (see below). |
+| Model | a real name from the list below, e.g. `minimaxai/minimax-m3.1-flash`. Add `:low`, `:medium`, `:high`, `:extra`, `:max` or `:off` on the end to set reasoning effort (see below). |
 
 After changing any of these, reload the Janitor page. It caches the old settings.
 
 ## Model names
 
-Chat models with a free API endpoint on NVIDIA as of 2026-11-07:
+Chat models with a free API endpoint on NVIDIA as of 2026-12-03 (roleplay picks first):
 
 | Type this in the model field | Model | Checked how |
 |---|---|---|
-| `deepseek-ai/deepseek-v4.1-flash` | DeepSeek V4.1 Flash | startup log |
-| `z-ai/glm-5.3-flash` | GLM 5.3 Flash | startup log |
 | `minimaxai/minimax-m3.1-flash` | MiniMax M3.1 Flash | startup log |
+| `z-ai/glm-5.3-flash` | GLM 5.3 Flash | startup log |
 | `nvidia/nemotron-3-ultra-550b-a55b` | Nemotron 3 Ultra | startup log |
 | `nvidia/nemotron-3.5-lightning-30b-a3b` | Nemotron 3.5 Lightning | startup log |
 | `mistralai/mistral-large-4-1t-a52b` | Mistral Large 4 | startup log |
-| `openai/gpt-oss-20b` | GPT-OSS 20B | startup log |
-| `google/gemma-4-31b-it` | Gemma 4 31B | startup log |
-| `nvidia/nemotron-3.5-super-vl-120b-a12b` | Nemotron 3.5 Super VL (124B, reasoning) | NVIDIA model page |
 | `stepfun-ai/step-5-preview` | Step 5 Preview (600B, 1M context, reasoning) | NVIDIA model page |
 | `moonshotai/kimi-k3.1-pro` | Kimi K3.1 Pro (2.8T, 1M context, reasoning) | NVIDIA model page |
+| `nvidia/nemotron-3.5-super-vl-120b-a12b` | Nemotron 3.5 Super VL (124B, reasoning) | NVIDIA model page |
+| `poolside/laguna-xs-2.1` | Laguna XS 2.1 (33B MoE, 3B active, 262K context, built for agentic coding, reasoning on/off) | NVIDIA model page |
 | `meta/muse-glimmer-30b` | Muse Glimmer 30B (reasoning) | NVIDIA model page |
 | `nvidia/nemotron-3.5-bolt-e4b` | Nemotron 3.5 Bolt E4B (small and fast, reasoning) | NVIDIA model page |
 
 "Startup log" means the name was confirmed against NVIDIA's live list. "NVIDIA model page" means the name comes from the model's page on build.nvidia.com, which shows API code using that exact name. Your own startup log will mark each one ✓ or ✗, so trust that over this table.
 
-**Known gone:** `mistralai/mistral-nemotron` failed the startup check (NVIDIA no longer lists it).
+**Known gone** (NVIDIA answers `410 Gone`, so they were removed from `models.json`):
+
+| Model | Retired |
+|---|---|
+| `deepseek-ai/deepseek-v4.1-flash` | 2026-11-16 (NVIDIA now lists no DeepSeek chat model) |
+| `openai/gpt-oss-20b` | 2026-11-18 |
+| `google/gemma-4-31b-it` | 2026-11-24 |
+| `mistralai/mistral-nemotron` | earlier, failed the startup check |
+
+Also retired earlier: `z-ai/glm-5.3` (2026-10-28, only the `-flash` version remains), `moonshotai/kimi-k3` (2026-10-15, replaced by K3.1 Pro) and `moonshotai/kimi-k2.6` (2026-11-15).
 
 **Newly usable:** `moonshotai/kimi-k3.1-pro` was preview-only for a while. As of 2026-11-21 its NVIDIA page has a free API endpoint with a code example, so it's in `models.json` now. Kimi always thinks, and its default effort is `max`, which can mean a minute or more of thinking before the first word, so type `:low` or `:high` on it. A "Free Endpoint" label on NVIDIA's list doesn't guarantee API access, so check a model's page for an API code example.
 
@@ -89,13 +96,13 @@ Thinking tokens count against `max_tokens` and take time, so a model on full eff
 
 | Type this | Meaning |
 |---|---|
-| `deepseek-ai/deepseek-v4.1-flash:low` | think a little |
-| `deepseek-ai/deepseek-v4.1-flash:medium` | in between |
-| `deepseek-ai/deepseek-v4.1-flash:high` | think properly |
-| `deepseek-ai/deepseek-v4.1-flash:extra` | think harder ("extra high") |
-| `deepseek-ai/deepseek-v4.1-flash:max` | think as hard as the model allows |
-| `deepseek-ai/deepseek-v4.1-flash:off` | don't think at all (where the model allows it) |
-| `deepseek-ai/deepseek-v4.1-flash:default` | ignore any default level, behave as before |
+| `minimaxai/minimax-m3.1-flash:low` | think a little |
+| `minimaxai/minimax-m3.1-flash:medium` | in between |
+| `minimaxai/minimax-m3.1-flash:high` | think properly |
+| `minimaxai/minimax-m3.1-flash:extra` | think harder ("extra high") |
+| `minimaxai/minimax-m3.1-flash:max` | think as hard as the model allows |
+| `minimaxai/minimax-m3.1-flash:off` | don't think at all (where the model allows it) |
+| `minimaxai/minimax-m3.1-flash:default` | ignore any default level, behave as before |
 
 The suffix is removed before the request goes to NVIDIA.
 
@@ -104,12 +111,12 @@ The suffix is removed before the request goes to NVIDIA.
 Every level goes through two layers:
 
 1. **The model's own setting**, when it has one (`reasoning_effort`, a thinking-token budget, and so on). This is the accurate one.
-2. **A short prompt note** ("Reasoning effort: low. Think very briefly before replying..."), added to the last system message. It is softer, because the model decides how much to obey it, but it works on any model. In the default `EFFORT_HINT=auto` mode it is only added when layer 1 can't say it exactly: the model has no setting at all (Gemma), is missing that level (for example `:medium` on DeepSeek or GLM), or rejected its setting earlier. With a model's own setting that matches the level, your prompt is not touched.
+2. **A short prompt note** ("Reasoning effort: low. Think very briefly before replying..."), added to the last system message. It is softer, because the model decides how much to obey it, but it works on any model. In the default `EFFORT_HINT=auto` mode it is only added when layer 1 can't say it exactly: the model has no setting at all (Laguna), is missing that level (for example `:medium` on DeepSeek or GLM), or rejected its setting earlier. With a model's own setting that matches the level, your prompt is not touched.
 
 Where the level comes from, strongest first:
 
 1. **The model-name suffix** (above). This is the one that works in Janitor AI, where the model field is the only thing you can type.
-2. **A level baked into an alias**: in `models.json`, `"aliases": { "fast": "deepseek-ai/deepseek-v4.1-flash:low" }` lets you type just `fast`.
+2. **A level baked into an alias**: in `models.json`, `"aliases": { "fast": "minimaxai/minimax-m3.1-flash:low" }` lets you type just `fast`.
 3. **The client's own `reasoning_effort` field.** SillyTavern's "Reasoning Effort" dropdown sends this. `min` counts as `low`, `auto` means "no preference".
 4. **`default_effort` for that model** in `models.json`, e.g. `{ "id": "z-ai/glm-5.3-flash", "effort_style": "glm", "default_effort": "low" }`. Good for a model that thinks far too long when left alone.
 5. **The `REASONING_EFFORT` variable** on Railway: `default` (nothing changes), `off`, `low`, `medium`, `high`, `extra` or `max`.
@@ -141,15 +148,13 @@ I looked these up in vendor docs and model pages, but I could not test against N
 
 | Model | Style | Confidence |
 |---|---|---|
-| `deepseek-ai/deepseek-v4.1-flash` | `deepseek` | Fair. `reasoning_effort` inside `chat_template_kwargs` with low / high / xhigh / max, as before. One third-party integration lists this hosted model as a plain thinking on/off switch, so if `:low` and `:max` look identical in the log, add `"effort_hint": true` for it. |
 | `z-ai/glm-5.3-flash` | `glm` | Good. The model's docs list `reasoning_effort` low / high / max (default max), say anything else counts as max, and say thinking can't be turned off. |
 | `minimaxai/minimax-m3.1-flash` | `effort5` | Good for MiniMax's own API (low / medium / high / xhigh / max, can't be turned off). Not confirmed that NVIDIA's copy reads a top-level `reasoning_effort`; if it doesn't, the prompt note is a fallback you can force with `"effort_hint": true`. |
 | `mistralai/mistral-large-4-1t-a52b` | `effort` | Good. Docs list low / medium / high, and reject `none`. |
-| `openai/gpt-oss-20b` | `effort` | Good. low / medium / high. |
 | `stepfun-ai/step-5-preview` | `effort` | Fair. The model page lists low / medium / high. |
 | `moonshotai/kimi-k3.1-pro` | `effort3` | Good. NVIDIA's page example sends a top-level `reasoning_effort`, and Moonshot's docs list low / high / max (default max), always thinking. Some third-party pages mention a `medium`, so if `:medium` matters to you, compare `reasoning=` chars in the log. |
 | `meta/muse-glimmer-30b` | `strength` | Good. `reasoning_strength` low / medium / high / xhigh, can't be turned off. |
-| `google/gemma-4-31b-it` | `none` | Good. NVIDIA's docs only offer thinking on or off, so levels use `:off` plus the prompt note. |
+| `poolside/laguna-xs-2.1` | `none` | Good. Poolside's template only has `enable_thinking` on or off (off by default in the template, so the proxy's default `THINKING=on` matters here). Levels use `:off` plus the prompt note. Laguna is tuned for coding and tool use, so for roleplay prefer MiniMax or GLM. |
 | `nvidia/nemotron-3.5-lightning-30b-a3b`, `...-super-vl-120b-a12b`, `...-bolt-e4b` | `budget` | Fair. A thinking-token budget; NVIDIA documents `thinking_token_budget` for Lightning, and older Nemotron 3 models used `reasoning_budget`, so the proxy sends the budget under both names. Super VL and Bolt are assumed to behave the same. |
 | `nvidia/nemotron-3-ultra-550b-a55b` | `budget` + note always on | Unsure. One integration lists it as a thinking on/off switch only, so the prompt note is kept on as a backup. |
 
@@ -159,7 +164,7 @@ I looked these up in vendor docs and model pages, but I could not test against N
 
 | Field | What it does |
 |---|---|
-| `effort_style` | `deepseek`, `effort`, `effort5`, `effort3`, `glm`, `strength`, `budget` or `none`. |
+| `effort_style` | `deepseek`, `effort`, `effort5`, `effort3`, `glm`, `strength`, `budget` or `none`. (`deepseek` is kept in the code for when a DeepSeek model comes back; no model uses it today.) |
 | `default_effort` | Level used when you type no `:level` (`off`, `low`, `medium`, `high`, `extra`, `max`). |
 | `can_off` | `true` / `false`: override whether `:off` really switches thinking off. If `:off` doesn't save tokens on some model, set `false`. |
 | `effort_hint` | `true`: always add the prompt note. `false`: never. Leave out for automatic. |

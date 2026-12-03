@@ -4,7 +4,7 @@
  * nim-proxy: a small OpenAI-compatible front door for NVIDIA NIM.
  * No dependencies, just Node 18+ (built-in http + fetch).
  *
- * You type the REAL NIM model name (e.g. deepseek-ai/deepseek-v4.1-flash)
+ * You type the REAL NIM model name (e.g. minimaxai/minimax-m3.1-flash)
  * into your client. The startup log lists which names are live right now.
  */
 
@@ -84,9 +84,9 @@ const HINTS = {
 const STYLES = {
   // No known effort setting. Levels turn thinking on/off, set the max_tokens floor, and add the prompt note.
   none: { canOff: true },
-  // DeepSeek V4.x: chat_template_kwargs.reasoning_effort. It has no "medium", so medium rounds down to low.
+  // DeepSeek V4.x (no DeepSeek model is on NVIDIA's free list right now; kept for when one returns): chat_template_kwargs.reasoning_effort. It has no "medium", so medium rounds down to low.
   deepseek: { canOff: true, sets: [{ where: 'kwargs', key: 'reasoning_effort' }], map: { low: 'low', high: 'high', extra: 'xhigh', max: 'max' } },
-  // OpenAI style (gpt-oss, Mistral Large 4, Step 5): top-level reasoning_effort, low/medium/high. Can't be switched off.
+  // OpenAI style (Mistral Large 4, Step 5, and gpt-oss if it ever returns): top-level reasoning_effort, low/medium/high. Can't be switched off.
   effort: { canOff: false, sets: [{ where: 'top', key: 'reasoning_effort' }], map: { low: 'low', medium: 'medium', high: 'high' } },
   // Five-level version (MiniMax M3.x): low/medium/high/xhigh/max. Can't be switched off.
   effort5: { canOff: false, sets: [{ where: 'top', key: 'reasoning_effort' }], map: { low: 'low', medium: 'medium', high: 'high', extra: 'xhigh', max: 'max' } },
@@ -246,7 +246,7 @@ function splitSuffix(text) {
   return { name: t, level: null };
 }
 
-// An alias target may carry its own level ("fast": "deepseek-ai/deepseek-v4.1-flash:low").
+// An alias target may carry its own level ("fast": "minimaxai/minimax-m3.1-flash:low").
 function lookupAlias(name) {
   const n = String(name || '').trim();
   if (!n) return { model: '', level: null };
@@ -768,7 +768,7 @@ async function handleChat(req, res) {
   if (level === null && primary && DEFAULT_OF[primary]) level = DEFAULT_OF[primary];
   if (level === null) level = CONFIG.effort;
   if (!primary) {
-    const example = RECOMMENDED[0] ? RECOMMENDED[0].id : 'deepseek-ai/deepseek-v4.1-flash';
+    const example = RECOMMENDED[0] ? RECOMMENDED[0].id : 'minimaxai/minimax-m3.1-flash';
     return sendError(res, 400, `No model name was sent. Put a real NVIDIA NIM model name in your client's model field, for example "${example}".${goodNamesHint()}`);
   }
 

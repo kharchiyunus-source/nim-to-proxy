@@ -1,6 +1,6 @@
 {
   "name": "nim-proxy",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "private": true,
   "description": "Small OpenAI-compatible proxy for NVIDIA NIM with per-model reasoning-effort levels. No dependencies.",
   "main": "server.js",
